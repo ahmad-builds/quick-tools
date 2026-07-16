@@ -94,7 +94,8 @@ export default function CompressPDF() {
       clearInterval(interval)
       setProgress(100)
 
-      const blob = new Blob([pdfBytes.buffer as ArrayBuffer], { type: 'application/pdf' })
+      const uint8Array = new Uint8Array(pdfBytes)
+      const blob = new Blob([uint8Array], { type: 'application/pdf' })
       setCompressedBlob(blob)
       setCompressedSize(blob.size)
       setIsCompressing(false)
